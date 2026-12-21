@@ -132,6 +132,9 @@ export function assertAmountPrecision(value: number, name = "amount"): number {
   if (value <= 0) {
     throw new VaultSdkError("validation", `${name} must be greater than zero`);
   }
+  if (value <= 0) {
+    throw new VaultSdkError("validation", `${name} must be greater than zero, received ${value}`);
+  }
   const scaled = Math.abs(value) * 10 ** MAX_FRACTIONAL_DIGITS;
   if (Math.abs(scaled - Math.round(scaled)) > 1e-6) {
     throw new VaultSdkError(
